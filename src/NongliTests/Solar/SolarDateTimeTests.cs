@@ -83,9 +83,9 @@ public class SolarDateTimeTests
             Assert.AreEqual(solarDt, SolarDateTime.FromGregorian(newDt));
         }
 
-        _ = Assert.ThrowsException<NotSupportedException>(
+        _ = Assert.ThrowsExactly<NotSupportedException>(
             () => SolarDateTime.FromGregorian(minDateTime.AddHours(-2)));
-        _ = Assert.ThrowsException<NotSupportedException>(
+        _ = Assert.ThrowsExactly<NotSupportedException>(
             () => SolarDateTime.FromGregorian(maxDateTime.AddHours(2)));
     }
 

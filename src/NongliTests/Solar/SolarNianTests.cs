@@ -83,9 +83,9 @@ public class SolarNianTests
         }
 
         {
-            _ = Assert.ThrowsException<NotSupportedException>(
+            _ = Assert.ThrowsExactly<NotSupportedException>(
                 () => SolarNian.FromGregorian(SolarNian.MinSupportedNian.Year - 1));
-            _ = Assert.ThrowsException<NotSupportedException>(
+            _ = Assert.ThrowsExactly<NotSupportedException>(
                 () => SolarNian.FromGregorian(SolarNian.MaxSupportedNian.Year + 1));
         }
     }
@@ -115,9 +115,9 @@ public class SolarNianTests
                     $"{yue1.Ganzhi} ({yue1.Nian}[{yue1.IndexInNian}])",
                     yue1.ToString());
 
-                _ = Assert.ThrowsException<ArgumentOutOfRangeException>(
+                _ = Assert.ThrowsExactly<ArgumentOutOfRangeException>(
                     () => yue1.GetDateTime(yue1.GanzhiOfFirstRi - 1, Dizhi.Zi));
-                _ = Assert.ThrowsException<ArgumentOutOfRangeException>(
+                _ = Assert.ThrowsExactly<ArgumentOutOfRangeException>(
                     () => yue1.GetDateTime(yue1.GanzhiOfFirstRi + yue1.RiCount, Dizhi.Zi));
 
                 var d = yue1.GanzhiOfFirstRi + Random.Shared.Next(0, yue1.RiCount);

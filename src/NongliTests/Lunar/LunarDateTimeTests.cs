@@ -75,9 +75,9 @@ public class LunarDateTimeTests
             Assert.AreEqual(lunarDt, LunarDateTime.FromGregorian(newDt));
         }
 
-        _ = Assert.ThrowsException<NotSupportedException>(
+        _ = Assert.ThrowsExactly<NotSupportedException>(
             () => LunarDateTime.FromGregorian(minDateTime.AddHours(-2)));
-        _ = Assert.ThrowsException<NotSupportedException>(
+        _ = Assert.ThrowsExactly<NotSupportedException>(
             () => LunarDateTime.FromGregorian(maxDateTime.AddHours(2)));
     }
 

@@ -44,9 +44,9 @@ public class LunarNianTests
         }
 
         {
-            _ = Assert.ThrowsException<NotSupportedException>(
+            _ = Assert.ThrowsExactly<NotSupportedException>(
                 () => LunarNian.FromGregorian(LunarNian.MinSupportedNian.Year - 1));
-            _ = Assert.ThrowsException<NotSupportedException>(
+            _ = Assert.ThrowsExactly<NotSupportedException>(
                 () => LunarNian.FromGregorian(LunarNian.MaxSupportedNian.Year + 1));
         }
     }
@@ -76,9 +76,9 @@ public class LunarNianTests
                     $"{(yue1.IsRunyue ? 'L' : 'C')}{yue1.Index} ({yue1.Nian}[{yue1.IndexInNian}])",
                     yue1.ToString());
 
-                _ = Assert.ThrowsException<ArgumentOutOfRangeException>(
+                _ = Assert.ThrowsExactly<ArgumentOutOfRangeException>(
                     () => yue1.GetDateTime(0, Dizhi.Zi));
-                _ = Assert.ThrowsException<ArgumentOutOfRangeException>(
+                _ = Assert.ThrowsExactly<ArgumentOutOfRangeException>(
                     () => yue1.GetDateTime(yue1.RiCount + 1, Dizhi.Zi));
 
                 var d = Random.Shared.Next(1, yue1.RiCount + 1);

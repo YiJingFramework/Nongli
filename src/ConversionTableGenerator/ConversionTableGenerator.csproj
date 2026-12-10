@@ -9,7 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="lunar-csharp" Version="1.6.2" />
+    <PackageReference Include="lunar-csharp" Version="1.7.0" />
   </ItemGroup>
 
 </Project>
